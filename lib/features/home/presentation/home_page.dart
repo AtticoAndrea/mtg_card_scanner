@@ -8,7 +8,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("MTG SCANNER")),
+      appBar: AppBar(title: const Text("MTG SCANNER")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
