@@ -1,55 +1,76 @@
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
-import 'dart:io';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+import 'package:mtg_card_scanner/features/scanner/data/mtgcard.dart';
 
 class CardIdentifier extends StatefulWidget {
-  const CardIdentifier({super.key, required this.inputFile});
+  const CardIdentifier({super.key, required this.inputText});
 
-  final XFile inputFile;
+  final String inputText;
 
   @override
   State<CardIdentifier> createState() => _CardIdentifierState();
 }
 
 class _CardIdentifierState extends State<CardIdentifier> {
-  final textRecognizer = TextRecognizer(script: TextRecognitionScript.latin);
-  late InputImage inputImage;
-  RecognizedText? recognizedText;
+  late final String cardName;
+  MTGCard? identifiedCard;
 
   @override
   void initState() {
     super.initState();
-    final file = File(widget.inputFile.path);
-    inputImage = InputImage.fromFile(file);
-
-    _processImage();
+    cardName = widget.inputText.split('\n')[0];
+    //TEST
+    print(cardName);
+    _scryfallService(cardName);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: recognizedText == null
+        child: identifiedCard == null
             ? const CircularProgressIndicator()
-            : Text(recognizedText!.text),
+            : Image.network(identifiedCard!.imageUrl!),
       ),
     );
   }
 
   @override
   void dispose() {
-    textRecognizer.close();
     super.dispose();
   }
 
-  Future<void> _processImage() async {
-    final result = await textRecognizer.processImage(inputImage);
-
-    if (!mounted) return;
-
-    setState(() {
-      recognizedText = result;
+  Future<void> _scryfallService(String cardName) async {
+    final uri = Uri.https('api.scryfall.com', '/cards/named', {
+      'fuzzy': cardName,
     });
+
+    //TEST
+    //print(uri);
+
+    final response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'apllication/json',
+        'User-Agent': 'MTGCardScanner/1.0',
+      },
+    );
+
+    //TEST
+    /*print('Status: ${response.statusCode}');
+    print('Body: ${response.body}');*/
+
+    if (response.statusCode == 200) {
+      final json = jsonDecode(response.body);
+      final resultCard = MTGCard.fromJson(json);
+      if (!mounted) return;
+
+      setState(() {
+        identifiedCard = resultCard;
+      });
+    } else {
+      print('Errore Scryfall: ${response.statusCode}');
+    }
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
-import 'package:mtg_card_scanner/features/scanner/domain/card_identifier.dart';
+import 'package:mtg_card_scanner/features/scanner/domain/card_reader.dart';
 
 //stateful widget, stato gestisce il camera controller
 //camera parametro obbligatorio
@@ -67,7 +67,7 @@ class TakePictureScreenState extends State<TakePictureScreen> {
             //passo a card identifeir per identificazione
             Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (context) => CardIdentifier(inputFile: image),
+                builder: (context) => CardReader(inputFile: image),
               ),
             );
           } catch (e) {
