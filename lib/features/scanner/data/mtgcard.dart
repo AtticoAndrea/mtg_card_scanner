@@ -1,5 +1,6 @@
 class MTGCard {
   final String name;
+  final String scryfallId;
   final String? manaCost;
   final String? typeLine;
   final String? oracleText;
@@ -9,6 +10,7 @@ class MTGCard {
 
   const MTGCard({
     required this.name,
+    required this.scryfallId,
     this.manaCost,
     this.typeLine,
     this.oracleText,
@@ -20,6 +22,7 @@ class MTGCard {
   factory MTGCard.fromJson(Map<String, dynamic> json) {
     return MTGCard(
       name: json['name'],
+      scryfallId: json['id'],
       manaCost: json['mana_cost'],
       typeLine: json['type_line'],
       oracleText: json['oracle_text'],
