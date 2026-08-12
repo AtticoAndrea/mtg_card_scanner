@@ -1,14 +1,21 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:mtg_card_scanner/database/app_database.dart';
 import 'dart:convert';
 import 'package:mtg_card_scanner/features/scanner/data/mtgcard.dart';
 
 //stateful widget, lo stato gestisce la procedura di identificazione della carta
 //input text parametro obbligatorio
 class CardIdentifier extends StatefulWidget {
-  const CardIdentifier({super.key, required this.inputText});
+  const CardIdentifier({
+    super.key,
+    required this.inputText,
+    required this.database,
+  });
 
   final String inputText;
+  final AppDatabase database;
 
   @override
   State<CardIdentifier> createState() => _CardIdentifierState();
@@ -37,7 +44,20 @@ class _CardIdentifierState extends State<CardIdentifier> {
       body: Center(
         child: identifiedCard == null
             ? const CircularProgressIndicator()
-            : Image.network(identifiedCard!.imageUrl!),
+            : Flex(
+                direction: Axis.vertical,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.network(identifiedCard!.imageUrl!),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () {
+                      _saveCard(identifiedCard!);
+                    },
+                    child: const Text('Add to collection'),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -86,5 +106,20 @@ class _CardIdentifierState extends State<CardIdentifier> {
     } else {
       print('Errore Scryfall: ${response.statusCode}');
     }
+  }
+
+  void _saveCard(MTGCard inputCard) async {
+    final card = CardsCompanion(
+      scryfallId: Value(inputCard.scryfallId),
+      name: Value(inputCard.name),
+      manaCost: Value(inputCard.manaCost),
+      typeLine: Value(inputCard.typeLine),
+      imageUrl: Value(inputCard.imageUrl),
+      setCode: Value(inputCard.setCode),
+      setName: Value(inputCard.setName),
+      quantity: const Value(1),
+    );
+
+    await widget.database.cardDao.addOrIncrease(card);
   }
 }

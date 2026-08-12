@@ -6,6 +6,7 @@ class MTGCard {
   final String? oracleText;
   final String? imageUrl;
   final String? setName;
+  final String setCode;
   final String? collectorNumber;
 
   const MTGCard({
@@ -16,6 +17,7 @@ class MTGCard {
     this.oracleText,
     this.imageUrl,
     this.setName,
+    required this.setCode,
     this.collectorNumber,
   });
 
@@ -28,6 +30,7 @@ class MTGCard {
       oracleText: json['oracle_text'],
       imageUrl: json['image_uris']?['normal'],
       setName: json['set_name'],
+      setCode: json['set'],
       collectorNumber: json['collector_number'],
     );
   }

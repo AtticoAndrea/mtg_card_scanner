@@ -21,4 +21,18 @@ class CardDao extends DatabaseAccessor<AppDatabase> with _$CardDaoMixin {
       cards,
     )..where((card) => card.scryfallId.equals(scryfallId))).getSingleOrNull();
   }
+
+  Future<void> increaseQuantity(Card card) async {
+    await (update(cards)..where((c) => c.id.equals(card.id))).write(
+      CardsCompanion(quantity: Value(card.quantity + 1)),
+    );
+  }
+
+  Future<void> addOrIncrease(CardsCompanion card) async {
+    final existingCard = await getCardByScryfallId(card.scryfallId.value);
+
+    existingCard == null
+        ? await addCard(card)
+        : await increaseQuantity(existingCard);
+  }
 }

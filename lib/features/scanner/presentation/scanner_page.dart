@@ -1,10 +1,12 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:mtg_card_scanner/database/app_database.dart';
 import 'package:mtg_card_scanner/features/scanner/presentation/take_picture_screen.dart';
 
 //stateful widget, lo stato gestisce inizializzazione selezione delle fotocamere
 class ScannerPage extends StatefulWidget {
-  const ScannerPage({super.key});
+  final AppDatabase database;
+  const ScannerPage({super.key, required this.database});
 
   @override
   State<ScannerPage> createState() => _ScannerPageState();
@@ -46,7 +48,10 @@ class _ScannerPageState extends State<ScannerPage> {
         final cameras = snapshot.data!;
 
         //chiamo schermata di scatto passando la camera principale del telefono
-        return TakePictureScreen(camera: cameras.first);
+        return TakePictureScreen(
+          camera: cameras.first,
+          database: widget.database,
+        );
       },
     );
   }

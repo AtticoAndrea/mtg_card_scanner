@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:mtg_card_scanner/database/app_database.dart';
 import 'dart:io';
 
 import 'package:mtg_card_scanner/features/scanner/domain/card_identifier.dart';
@@ -8,9 +9,14 @@ import 'package:mtg_card_scanner/features/scanner/domain/card_identifier.dart';
 //stateful widget. stato gestisce la procedura di OCR
 //foto parametro obbligatorio
 class CardReader extends StatefulWidget {
-  const CardReader({super.key, required this.inputFile});
+  const CardReader({
+    super.key,
+    required this.inputFile,
+    required this.database,
+  });
 
   final XFile inputFile;
+  final AppDatabase database;
 
   @override
   State<CardReader> createState() => _CardReaderState();
@@ -39,7 +45,10 @@ class _CardReaderState extends State<CardReader> {
       body: Center(
         child: recognizedText == null
             ? const CircularProgressIndicator()
-            : CardIdentifier(inputText: recognizedText!.text),
+            : CardIdentifier(
+                inputText: recognizedText!.text,
+                database: widget.database,
+              ),
       ),
     );
   }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:mtg_card_scanner/database/app_database.dart';
 import 'package:mtg_card_scanner/features/collection/domain/collection_page.dart';
 import 'package:mtg_card_scanner/features/scanner/presentation/scanner_page.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final AppDatabase database;
+
+  const HomePage({super.key, required this.database});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,9 @@ class HomePage extends StatelessWidget {
               child: Text("Scan a card"),
               onPressed: () => {
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => const ScannerPage()),
+                  MaterialPageRoute(
+                    builder: (context) => ScannerPage(database: database),
+                  ),
                 ),
               },
             ),
@@ -26,7 +31,7 @@ class HomePage extends StatelessWidget {
               onPressed: () => {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => const CollectionPage(),
+                    builder: (context) => CollectionPage(database: database),
                   ),
                 ),
               },
