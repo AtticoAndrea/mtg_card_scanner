@@ -6,7 +6,7 @@ part 'card_dao.g.dart';
 
 @DriftAccessor(tables: [Cards])
 class CardDao extends DatabaseAccessor<AppDatabase> with _$CardDaoMixin {
-  CardDao(AppDatabase db) : super(db);
+  CardDao(super.db);
 
   Future<void> addCard(CardsCompanion card) async {
     await into(cards).insert(card);

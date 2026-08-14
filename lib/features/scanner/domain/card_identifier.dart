@@ -104,7 +104,7 @@ class _CardIdentifierState extends State<CardIdentifier> {
         identifiedCard = resultCard;
       });
     } else {
-      print('Errore Scryfall: ${response.statusCode}');
+      debugPrint('Errore Scryfall: ${response.statusCode}');
     }
   }
 

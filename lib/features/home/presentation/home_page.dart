@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ElevatedButton(
-              child: Text("Scan a card"),
+              child: const Text("Scan a card"),
               onPressed: () => {
                 Navigator.of(context).push(
                   MaterialPageRoute(
@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
               },
             ),
             ElevatedButton(
-              child: Text("View collection"),
+              child: const Text("View collection"),
               onPressed: () => {
                 Navigator.of(context).push(
                   MaterialPageRoute(
