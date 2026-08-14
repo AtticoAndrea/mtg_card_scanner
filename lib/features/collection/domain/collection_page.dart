@@ -46,6 +46,13 @@ class _CollectionPageState extends State<CollectionPage> {
               final card = cards[index];
 
               return ListTile(
+                leading: card.imageUrl != null
+                    ? Image.network(
+                        card.imageUrl!,
+                        width: 50,
+                        fit: BoxFit.contain,
+                      )
+                    : const Icon(Icons.image_not_supported),
                 title: Text(card.name),
                 subtitle: Text('Quantity: ${card.quantity}'),
               );

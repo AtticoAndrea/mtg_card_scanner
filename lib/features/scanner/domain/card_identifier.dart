@@ -119,7 +119,21 @@ class _CardIdentifierState extends State<CardIdentifier> {
       setName: Value(inputCard.setName),
       quantity: const Value(1),
     );
+    try {
+      await widget.database.cardDao.addOrIncrease(card);
 
-    await widget.database.cardDao.addOrIncrease(card);
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Card added to collection')));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('An error occoured while saving the card'),
+        ),
+      );
+    }
   }
 }
