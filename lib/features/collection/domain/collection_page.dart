@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_card_scanner/database/app_database.dart' as db;
 
+//state contiene future con le carte
 class CollectionPage extends StatefulWidget {
   const CollectionPage({super.key, required this.database});
 
@@ -34,14 +35,15 @@ class _CollectionPageState extends State<CollectionPage> {
             return Center(child: Text('Errore ${snapshot.error}'));
           }
 
-          final cards = snapshot.data ?? [];
+          final cards =
+              snapshot.data ?? []; //prendi il future, se null usa lista vuota
 
           if (cards.isEmpty) {
             return const Center(child: Text('Collection is empty'));
           }
 
           return ListView.builder(
-            itemCount: cards.length,
+            itemCount: cards.length, //quanti elementi contiene la lista
             itemBuilder: (context, index) {
               final card = cards[index];
 

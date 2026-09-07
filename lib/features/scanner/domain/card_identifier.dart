@@ -109,6 +109,7 @@ class _CardIdentifierState extends State<CardIdentifier> {
   }
 
   void _saveCard(MTGCard inputCard) async {
+    //converto MTGcard(modello app) in Cards(modello db), CardsCompanion generato da drift
     final card = CardsCompanion(
       scryfallId: Value(inputCard.scryfallId),
       name: Value(inputCard.name),
@@ -130,6 +131,7 @@ class _CardIdentifierState extends State<CardIdentifier> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
+        //serve per aggangiare scaffold giusto
         const SnackBar(
           content: Text('An error occoured while saving the card'),
         ),
